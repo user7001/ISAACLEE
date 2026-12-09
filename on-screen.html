@@ -6,6 +6,7 @@
   <meta name="description" content="Isaac Lee on screen, selected film work, music, and contact.">
   <meta name="theme-color" content="#0b0b0b">
   <title>Isaac Lee — On Screen</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <style>
     @font-face {
       font-family: "IBM Plex Mono";
@@ -106,7 +107,8 @@
       font: inherit;
       cursor: pointer;
     }
-    .reel-header a:hover, .reel-header button:hover { text-decoration: underline; }
+    .reel-header a:hover, .reel-header a:focus-visible, .reel-header a:active { color: #ff3038; }
+    .reel-header button:hover { text-decoration: underline; }
     .reel-header button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
     @media (max-width: 767px) and (orientation: portrait) {
       .background-reel { object-fit: contain; }
