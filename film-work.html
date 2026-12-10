@@ -10,10 +10,10 @@
     * { box-sizing: border-box; }
     html { color-scheme: dark; background: #000; }
     body { margin: 0; }
-    main { width: min(1280px, calc(100% - 32px)); margin: 16px auto 32px; }
+    main { width: min(640px, calc(100% - 32px)); margin: 16px auto 32px; }
     .projects {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       list-style: none;
       margin: 0;
@@ -27,7 +27,7 @@
     .casting video { width: 100%; aspect-ratio: 16 / 9; }
     @media (max-width: 700px) {
       main { width: calc(100% - 20px); margin-top: 10px; }
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .projects { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     }
   </style>
 </head>
@@ -35,12 +35,12 @@
   <main aria-label="Film work">
     <div class="casting">
       <a href="THANK%20U%20CASTING%20v3_1.mp4" aria-label="Play iPhone_video_12_2_26lmao.mov">
-        <img src="casting-cover.webp" width="960" height="540" alt="">
+        <img src="IMG_6954.jpeg" onerror="this.onerror=null;this.src='casting-cover.webp'" width="960" height="540" alt="">
       </a>
       <video controls playsinline preload="none" hidden aria-label="iPhone_video_12_2_26lmao.mov"></video>
     </div>
     <ul class="projects">
-      <li><a href="https://youtu.be/lK-WM6hLvLs"><img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg" alt="Project 1 on YouTube" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://youtu.be/lK-WM6hLvLs"><img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg" alt="Late Night with Nobody" width="640" height="400" loading="lazy"></a></li>
       <li><a href="https://youtu.be/32dhi20ZdkA"><img src="https://ugc.production.linktr.ee/2bd5c047-573b-4cb9-b771-e778a3b885c4_JACK-AND-AVA-WAREHOUSE-POSTER-WIDE-02-copy.jpeg" alt="Jack &amp; Ava" width="640" height="400" loading="lazy"></a></li>
       <li><a href="https://www.beyondtheshort.com/short-film/RememberMeHerebyDaviXPena"><img src="https://ugc.production.linktr.ee/01542b91-9ba4-4dd8-b2d1-7ce0dccc60ed_REMEMBER-ME-HERE-LOOK-UP-SHOT-05.jpeg" alt="Remember Me Here" width="640" height="400" loading="lazy"></a></li>
       <li><a href="https://youtu.be/FNDqe2i4zt8"><img src="https://ugc.production.linktr.ee/15a29f0f-4a17-47f1-a466-ed790982da06_hqdefault.jpeg" alt="Project 4 on YouTube" width="640" height="400" loading="lazy"></a></li>
