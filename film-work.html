@@ -19,9 +19,12 @@
       margin: 0;
       padding: 0;
     }
-    a { display: block; }
-    a:focus-visible { outline: 2px solid #b00012; outline-offset: 3px; }
+    a:not([hidden]) { display: block; }
+    a:focus-visible { outline: 1px solid white; outline-offset: 3px; }
     img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+    .casting { width: min(960px, 100%); margin: 0 auto 20px; }
+    .casting img { aspect-ratio: 16 / 9; }
+    .casting video { width: 100%; aspect-ratio: 16 / 9; }
     @media (max-width: 700px) {
       main { width: calc(100% - 20px); margin-top: 10px; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -30,6 +33,12 @@
 </head>
 <body>
   <main aria-label="Film work">
+    <div class="casting">
+      <a href="THANK%20U%20CASTING%20v3.mp4" aria-label="Play THANK U CASTING">
+        <img src="casting-cover.webp" width="960" height="540" alt="">
+      </a>
+      <video controls playsinline preload="none" hidden aria-label="THANK U CASTING"></video>
+    </div>
     <ul class="projects">
       <li><a href="https://youtu.be/lK-WM6hLvLs"><img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg" alt="Project 1 on YouTube" width="640" height="400" loading="lazy"></a></li>
       <li><a href="https://youtu.be/32dhi20ZdkA"><img src="https://ugc.production.linktr.ee/2bd5c047-573b-4cb9-b771-e778a3b885c4_JACK-AND-AVA-WAREHOUSE-POSTER-WIDE-02-copy.jpeg" alt="Jack &amp; Ava" width="640" height="400" loading="lazy"></a></li>
@@ -40,5 +49,18 @@
       <li><a href="https://www.youtube.com/watch?v=dQrPJ3O7pk8"><img src="https://ugc.production.linktr.ee/9ba3e0d2-28d5-4718-9a67-a34bf054a58a_QUARANTINE-NEW-POSTER-OFFICIAL-04-2.jpeg" alt="Quarantine" width="640" height="400" loading="lazy"></a></li>
     </ul>
   </main>
+  <script>
+    const tile = document.querySelector('.casting a');
+    const player = document.querySelector('.casting video');
+    tile.addEventListener('click', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      player.src = tile.href;
+      tile.hidden = true;
+      player.hidden = false;
+      player.focus();
+      player.play().catch(() => {});
+    });
+  </script>
 </body>
 </html>
