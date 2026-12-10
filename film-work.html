@@ -3,108 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151c1d">
+  <meta name="theme-color" content="#000000">
   <title>ISAAC LEE</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <style>
-    @font-face {
-      font-family: "IBM Plex Mono";
-      src: url("IBMPlexMono-Regular.ttf") format("truetype");
-      font-weight: 400;
-      font-display: swap;
-    }
     * { box-sizing: border-box; }
-    html { color-scheme: dark; background: #151c1d; color: #f6f4ee; }
-    body { margin: 0; font: 13px/1.5 "IBM Plex Mono", monospace; }
-    body::before {
-      position: fixed;
-      z-index: -1;
-      inset: 0;
-      content: "";
-      background:
-        linear-gradient(180deg, #0007, transparent 35%, #0710124d 68%, #071012e8),
-        url("Still%202026-11-18%20200202_1.21.1_Original_VSCO.JPG") center 57% / cover no-repeat;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid #ff3038; outline-offset: 4px; }
-    .page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    header { display: flex; padding-top: 24px; }
-    header a { padding: 8px 0; }
-    main { min-height: 80svh; padding: 64svh 0 48px; }
-    section { padding: clamp(14px, 3vw, 32px); }
-    h2 { width: 70%; margin: 0 auto 18px; font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    html { color-scheme: dark; background: #000; }
+    body { margin: 0; }
+    main { width: min(1280px, calc(100% - 32px)); margin: 16px auto 32px; }
     .projects {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px 9.8px;
-      width: 70%;
+      gap: 12px;
       list-style: none;
-      margin: 0 auto;
+      margin: 0;
       padding: 0;
     }
-    .project { display: block; }
-    .project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #202020; }
-    .project > span { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ffffff4d; }
+    a { display: block; }
+    a:focus-visible { outline: 2px solid #b00012; outline-offset: 3px; }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
     @media (max-width: 700px) {
-      .page { width: calc(100% - 28px); }
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project > span { font-size: 11px; }
+      main { width: calc(100% - 20px); margin-top: 10px; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header><a href="./">← ISAAC LEE</a></header>
-    <main>
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Film work</h2>
-        <ul class="projects">
-          <li>
-            <a class="project" href="https://youtu.be/lK-WM6hLvLs">
-              <img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Watch on YouTube <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://youtu.be/32dhi20ZdkA">
-              <img src="https://ugc.production.linktr.ee/2bd5c047-573b-4cb9-b771-e778a3b885c4_JACK-AND-AVA-WAREHOUSE-POSTER-WIDE-02-copy.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Jack &amp; Ava <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://www.beyondtheshort.com/short-film/RememberMeHerebyDaviXPena">
-              <img src="https://ugc.production.linktr.ee/01542b91-9ba4-4dd8-b2d1-7ce0dccc60ed_REMEMBER-ME-HERE-LOOK-UP-SHOT-05.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Remember Me Here <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://youtu.be/FNDqe2i4zt8">
-              <img src="https://ugc.production.linktr.ee/15a29f0f-4a17-47f1-a466-ed790982da06_hqdefault.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Watch on YouTube <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://www.youtube.com/watch?v=noiuEZnT6WE">
-              <img src="https://ugc.production.linktr.ee/b757cbd1-da08-487d-b587-5edda2262f3c_ARCA-NEW-POSTER-V5.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Arca <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://www.youtube.com/watch?v=13hZNKOJxdk">
-              <img src="https://ugc.production.linktr.ee/a5ce9cbc-5254-487c-88e4-6dbb50ed5de3_maxresdefault.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Campeón <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="project" href="https://www.youtube.com/watch?v=dQrPJ3O7pk8">
-              <img src="https://ugc.production.linktr.ee/9ba3e0d2-28d5-4718-9a67-a34bf054a58a_QUARANTINE-NEW-POSTER-OFFICIAL-04-2.jpeg?io=true&amp;size=thumbnail-feature-v1_0" alt="" width="640" height="400" loading="lazy">
-              <span>Quarantine <span class="arrow" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-    </main>
-  </div>
+  <main aria-label="Film work">
+    <ul class="projects">
+      <li><a href="https://youtu.be/lK-WM6hLvLs"><img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg" alt="Project 1 on YouTube" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://youtu.be/32dhi20ZdkA"><img src="https://ugc.production.linktr.ee/2bd5c047-573b-4cb9-b771-e778a3b885c4_JACK-AND-AVA-WAREHOUSE-POSTER-WIDE-02-copy.jpeg" alt="Jack &amp; Ava" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://www.beyondtheshort.com/short-film/RememberMeHerebyDaviXPena"><img src="https://ugc.production.linktr.ee/01542b91-9ba4-4dd8-b2d1-7ce0dccc60ed_REMEMBER-ME-HERE-LOOK-UP-SHOT-05.jpeg" alt="Remember Me Here" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://youtu.be/FNDqe2i4zt8"><img src="https://ugc.production.linktr.ee/15a29f0f-4a17-47f1-a466-ed790982da06_hqdefault.jpeg" alt="Project 4 on YouTube" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://www.youtube.com/watch?v=noiuEZnT6WE"><img src="https://ugc.production.linktr.ee/b757cbd1-da08-487d-b587-5edda2262f3c_ARCA-NEW-POSTER-V5.jpeg" alt="Arca" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://www.youtube.com/watch?v=13hZNKOJxdk"><img src="https://ugc.production.linktr.ee/a5ce9cbc-5254-487c-88e4-6dbb50ed5de3_maxresdefault.jpeg" alt="Campeón" width="640" height="400" loading="lazy"></a></li>
+      <li><a href="https://www.youtube.com/watch?v=dQrPJ3O7pk8"><img src="https://ugc.production.linktr.ee/9ba3e0d2-28d5-4718-9a67-a34bf054a58a_QUARANTINE-NEW-POSTER-OFFICIAL-04-2.jpeg" alt="Quarantine" width="640" height="400" loading="lazy"></a></li>
+    </ul>
+  </main>
 </body>
 </html>

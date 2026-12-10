@@ -16,8 +16,12 @@
     body { margin: 0; background: #000; color: white; font: 11px "IBM Plex Mono", monospace; }
     main { position: relative; width: min(100%, 960px); margin: 0 auto; }
     img { display: block; width: 100%; height: auto; }
-    .remix { position: absolute; left: 10%; top: 26.4%; width: 24%; height: 4.1%; }
-    .remix:hover, .remix:focus-visible { outline: 1px dashed #b00012; outline-offset: 2px; }
+    .track { position: absolute; }
+    .track:hover, .track:focus-visible { text-decoration: none; box-shadow: 0 1px #b00012; }
+    .it-is { left: 8.4%; top: 7.0%; width: 25.5%; height: 4.0%; }
+    .remix { left: 10%; top: 26.4%; width: 24%; height: 4.1%; }
+    .goodbye { left: 71.8%; top: 22.3%; width: 16.4%; height: 4.1%; }
+    .horizon { left: 72.0%; top: 27.1%; width: 22.5%; height: 3.2%; }
     .back { position: absolute; left: 0; top: 0; padding: 10px; color: inherit; text-decoration: none; }
     .back:hover, .back:focus-visible { color: #b00012; }
   </style>
@@ -25,11 +29,15 @@
 <body>
   <main aria-label="Unreleased music">
     <img src="unreleasepagev1.png" width="786" height="982" alt="UNRELEASED_af artwork and track listing">
-    <a class="remix" href="YEH%20I_DID%20IT%20REMIX%20v1.wav" data-media="audio" data-title="YEH I DID IT — REMIX" aria-label="Play YEH I DID IT — REMIX"></a>
+    <a class="track it-is" href="IT%20IS%20WHAT%20IT%20IS%20FT%20YE%20CLIP.mp4" data-media="video" data-title="IT IS WHAT IT IS" aria-label="Play IT IS WHAT IT IS"></a>
+    <a class="track remix" href="YEH%20I_DID%20IT%20REMIX%20v1.wav" data-media="audio" data-title="YEH I DID IT — REMIX" aria-label="Play YEH I DID IT — REMIX"></a>
+    <a class="track goodbye" href="60050722-015C-4A21-8D4B-06E57100CB2E.mp4" data-media="video" data-title="GOODBYE" data-alternate="1A0463F0-EDA0-460F-A1FF-62945F87BDC2.mp4" aria-label="Play GOODBYE"></a>
+    <a class="track horizon" href="CREATION.mp3" data-media="audio" data-title="THE HORIZON, ITS BRIGHT" aria-label="Play THE HORIZON, ITS BRIGHT"></a>
     <a class="back" href="./" aria-label="Back to the Isaac Lee homepage">← ISAAC LEE</a>
   </main>
   <dialog class="media-dialog" aria-labelledby="media-title">
     <header><h1 id="media-title"></h1><form method="dialog"><button type="submit">CLOSE</button></form></header>
+    <button type="button" class="alternate-clip" hidden>PLAY CLIP 2</button>
     <video controls playsinline preload="none" hidden></video>
     <audio controls preload="none" hidden></audio>
   </dialog>
