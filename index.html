@@ -39,6 +39,8 @@
       .artwork { width: 160%; }
     }
       .easter { --x: 73.1; --y: 14.2; --w: 1.8; --h: 16; }
+      @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}
+    .music::before{content:"→";position:absolute;right:100%;top:50%;transform:translate(-5px,-50%);color:white;font:12px/1 "IBM Plex Mono",monospace;pointer-events:none}
   </style>
 </head>
 <body>
@@ -53,7 +55,7 @@
         <a class="hotspot resume" href="resume.html" aria-label="rawr_Resume.net — Résumé information"></a>
         <a class="hotspot pics" href="pics.html" aria-label="pPiCS.jpg — Photo collage"></a>
         <a class="hotspot reel" href="on-screen.html" aria-label="ISAAC_LEE_ON-SCREEN.mov — On-screen reel"></a>
-        <a class="hotspot music" href="https://open.spotify.com/playlist/5I4YShmKrP4x6eDJ6LsACW" aria-label="_MUSICbyISAACLEE.org — Spotify playlist"></a>
+        <a class="hotspot music" href="music.html" aria-label="_MUSICbyISAACLEE.org — Music"></a>
         <a class="hotspot contact" href="contact.html" aria-label="CONTACT isaacs mgmt/agent here — Representation contact"></a>
         <a class="hotspot career" href="film-work.html" aria-label="CAREER_ITEMS.edu — Film work"></a>
       </div>
