@@ -31,7 +31,7 @@
     .horizon { left: 72.0%; top: 27.1%; width: 22.5%; height: 3.2%; }
     .back { position: absolute; left: 0; top: 0; padding: 10px; color: inherit; text-decoration: none; }
     .back:focus-visible { outline: 1px solid white; }
-  </style>
+  @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}body{position:relative;box-sizing:border-box}.home-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid!important;place-items:center;width:44px;height:44px;color:#fff;text-decoration:none;font:12px/1 "IBM Plex Mono",monospace;font-weight:400;border:0;background:none;padding:0;z-index:5}.home-arrow:focus-visible{outline:1px solid white}body{min-height:100svh;padding-bottom:44px}</style>
 </head>
 <body>
   <main aria-label="Unreleased music">
@@ -43,7 +43,7 @@
     <a class="track goodbye" href="60050722-015C-4A21-8D4B-06E57100CB2E.mp4" data-media="video" data-title="GOODBYE" data-alternate="1A0463F0-EDA0-460F-A1FF-62945F87BDC2.mp4" aria-label="Play GOODBYE"></a>
     <a class="track horizon" href="CREATION.mp3" data-media="audio" data-title="THE HORIZON, ITS BRIGHT" aria-label="Play THE HORIZON, ITS BRIGHT"></a>
   </main>
-  <a class="back" href="./" aria-label="Back to the Isaac Lee homepage">← ISAAC LEE</a>
+  
   <dialog class="media-dialog" aria-labelledby="media-title">
     <header><h1 id="media-title"></h1><form method="dialog"><button type="submit">CLOSE</button></form></header>
     <button type="button" class="alternate-clip" hidden>PLAY CLIP 2</button>
@@ -51,5 +51,5 @@
     <audio controls preload="none" hidden></audio>
   </dialog>
   <script src="media-dialog.js"></script>
-</body>
+<a class="home-arrow" href="./" aria-label="Back to homepage">←</a></body>
 </html>
