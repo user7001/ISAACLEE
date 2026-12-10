@@ -18,12 +18,10 @@
       place-items: center;
     }
     main {
-      display: grid;
-      gap: 16px;
       width: min(100%, 854px);
       width: min(100%, 854px, max(320px, calc((100svh - 56px) * 8 / 9)));
     }
-    img, video {
+    .cover:not([hidden]), img, video:not([hidden]) {
       display: block;
       width: 100%;
       height: auto;
@@ -31,14 +29,28 @@
       object-fit: contain;
       background: #000;
     }
+    .cover { padding: 0; border: 0; cursor: pointer; }
+    .cover:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
   </style>
 </head>
 <body>
   <main aria-label="Isaac Lee on-screen reel">
-    <img src="IMG_6885.jpg" width="2411" height="1538" alt="A text-message exchange about the highlight reel, with a close-up portrait of Isaac Lee">
-    <video controls playsinline preload="metadata" aria-label="Isaac Lee on-screen reel">
+    <button class="cover" type="button" aria-label="Play Isaac Lee’s on-screen reel">
+      <img src="IMG_6885.jpg" width="2411" height="1538" alt="A text-message exchange about the highlight reel, with a close-up portrait of Isaac Lee">
+    </button>
+    <video controls playsinline preload="none" hidden aria-label="Isaac Lee on-screen reel">
       <source src="ISAAC%20LEE%20ON-SCREEN%20TINY%20v12.mp4" type="video/mp4">
     </video>
   </main>
+  <script>
+    const cover = document.querySelector('.cover');
+    const reel = document.querySelector('video');
+    cover.addEventListener('click', () => {
+      cover.hidden = true;
+      reel.hidden = false;
+      reel.focus();
+      reel.play().catch(() => {});
+    });
+  </script>
 </body>
 </html>
