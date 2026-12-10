@@ -11,9 +11,10 @@
     .landing { min-height: 100svh; overflow: clip; }
     .artwork {
       position: relative;
-      width: min(100%, 1040px);
+      left: 50%;
+      width: min(135%, 1404px);
       aspect-ratio: 1856 / 1570;
-      margin: 0 auto;
+      transform: translateX(-50%);
     }
     .canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1856 / 2599; }
     img { display: block; width: 100%; height: auto; }
@@ -35,7 +36,7 @@
     .contact { --x: 38.3; --y: 51.2; --w: 18.0; --h: 3.1; }
     .career { --x: 49.4; --y: 55.2; --w: 17.3; --h: 1.8; }
     @media (max-width: 620px) {
-      .artwork { width: 156%; margin-left: -28%; }
+      .artwork { width: 174%; }
     }
   </style>
 </head>
