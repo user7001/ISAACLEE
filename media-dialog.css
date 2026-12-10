@@ -1,0 +1,17 @@
+.media-dialog {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 32px));
+  max-height: 94svh;
+  padding: 16px;
+  border: 1px solid #444;
+  color: #fff;
+  background: #0b0b0b;
+  color-scheme: dark;
+  font: 12px/1.4 "IBM Plex Mono", monospace;
+}
+.media-dialog::backdrop { background: #000c; }
+.media-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.media-dialog h1 { margin: 0; font: inherit; }
+.media-dialog button { padding: 6px; color: inherit; background: none; border: 1px solid #666; font: inherit; cursor: pointer; }
+.media-dialog video, .media-dialog audio { width: 100%; }
+.media-dialog video { max-height: 72svh; }

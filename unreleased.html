@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ISAAC LEE</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="stylesheet" href="media-dialog.css">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("IBMPlexMono-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+    body { margin: 0; background: #000; color: white; font: 11px "IBM Plex Mono", monospace; }
+    main { position: relative; width: min(100%, 960px); margin: 0 auto; }
+    img { display: block; width: 100%; height: auto; }
+    .remix { position: absolute; left: 10%; top: 26.4%; width: 24%; height: 4.1%; }
+    .remix:hover, .remix:focus-visible { outline: 1px dashed #b00012; outline-offset: 2px; }
+    .back { position: absolute; left: 0; top: 0; padding: 10px; color: inherit; text-decoration: none; }
+    .back:hover, .back:focus-visible { color: #b00012; }
+  </style>
+</head>
+<body>
+  <main aria-label="Unreleased music">
+    <img src="unreleasepagev1.png" width="786" height="982" alt="UNRELEASED_af artwork and track listing">
+    <a class="remix" href="YEH%20I_DID%20IT%20REMIX%20v1.wav" data-media="audio" data-title="YEH I DID IT — REMIX" aria-label="Play YEH I DID IT — REMIX"></a>
+    <a class="back" href="./" aria-label="Back to the Isaac Lee homepage">← ISAAC LEE</a>
+  </main>
+  <dialog class="media-dialog" aria-labelledby="media-title">
+    <header><h1 id="media-title"></h1><form method="dialog"><button type="submit">CLOSE</button></form></header>
+    <video controls playsinline preload="none" hidden></video>
+    <audio controls preload="none" hidden></audio>
+  </dialog>
+  <script src="media-dialog.js"></script>
+</body>
+</html>
