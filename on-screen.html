@@ -32,9 +32,11 @@
     .cover { padding: 0; border: 0; cursor: pointer; }
     .cover:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
       .cover { overflow: hidden; }
-    .cover:not([hidden]) { width: 70%; margin: 0 auto; aspect-ratio: auto; overflow: visible; }
+    .cover:not([hidden]) { width: min(100%, 101.5%); margin: 0 auto; aspect-ratio: auto; overflow: visible; }
     .cover img { transform: none; aspect-ratio: auto; object-fit: contain; }
-  @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}body{position:relative;box-sizing:border-box}.home-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid!important;place-items:center;width:44px;height:44px;color:#fff;text-decoration:none;font:12px/1 "IBM Plex Mono",monospace;font-weight:400;border:0;background:none;padding:0;z-index:5}.home-arrow:focus-visible{outline:1px solid white}</style>
+  @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}body{position:relative;box-sizing:border-box}.home-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid!important;place-items:center;width:44px;height:44px;color:#fff;text-decoration:none;font:12px/1 "IBM Plex Mono",monospace;font-weight:400;border:0;background:none;padding:0;z-index:5}.home-arrow:focus-visible{outline:1px solid white}
+    video:not([hidden]) { width: 80%; margin: 0 auto; }
+  </style>
 </head>
 <body>
   <main aria-label="Isaac Lee on-screen reel">
