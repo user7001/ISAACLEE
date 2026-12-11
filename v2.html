@@ -63,7 +63,24 @@
       .new-film { --x: 72; --y: 42.5; --w: 21; --h: 2.4; }
   
     .canvas > img { filter: saturate(1.05); }
-  .version-switch,.music-toggle{position:absolute;z-index:3;color:#fff;background:none;border:0;padding:8px;font:9px/1.3 "IBM Plex Mono",monospace;text-decoration:none;cursor:pointer;white-space:nowrap}.version-switch{top:8px;left:50%;transform:translateX(-50%)}.music-toggle{top:70%;left:50%;transform:translateX(-50%)}.version-switch:focus-visible,.music-toggle:focus-visible{outline:1px solid white}.version-switch a{color:inherit;text-decoration:none;padding:8px 3px}.version-switch a:hover{text-decoration:underline}</style>
+  .version-switch,.music-toggle{position:absolute;z-index:3;color:#fff;background:none;border:0;padding:8px;font:9px/1.3 "IBM Plex Mono",monospace;text-decoration:none;cursor:pointer;white-space:nowrap}.version-switch{top:8px;left:50%;transform:translateX(-50%)}.music-toggle{top:70%;left:50%;transform:translateX(-50%)}.version-switch:focus-visible,.music-toggle:focus-visible{outline:1px solid white}.version-switch a{color:inherit;text-decoration:none;padding:8px 3px}.version-switch a:hover{text-decoration:underline}.home-arrow {
+  position: fixed;
+  z-index: 5;
+  top: auto;
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: white;
+  font: 16px/1 "IBM Plex Mono", monospace;
+  text-decoration: none;
+}
+</style>
 </head>
 <body>
   <main class="landing" aria-label="Isaac Lee homepage"><nav class="version-switch" aria-label="Website versions">WEBSITE_V2 <a href="./">[CLICK FOR V1]</a> <a href="v3.html">[CLICK FOR V3]</a></nav>
@@ -84,7 +101,7 @@
         <a class="hotspot career" href="film-work.html" aria-label="CAREER_ITEMS.edu — Film work"></a>
       </div>
     </div>
-  </main>
+  <a class="home-arrow" href="./" aria-label="Back to V1">←</a></main>
 <div class="nonsense-loader" id="nonsense-loader" role="dialog" aria-modal="true" aria-label="Loading nonsense" hidden><div class="nonsense-window"><div class="nonsense-titlebar"><span>ISAAC_LEE.gov</span><button class="nonsense-close" type="button" aria-label="Skip loading">×</button></div><div class="nonsense-body"><p class="nonsense-copy">LOADING NONSENSE...</p><div class="nonsense-row"><div class="nonsense-track" role="progressbar" aria-label="Loading site"><div class="nonsense-fill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="nonsense-cancel" type="button">Cancel</button></div></div></div></div>
 <script>(()=>{const loader=document.getElementById('nonsense-loader'),main=document.querySelector('.landing');let seen=false;try{seen=sessionStorage.getItem('isaac-nonsense-loaded')==='1'}catch(e){}if(seen)return;loader.hidden=false;main.inert=true;const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';let finished=false,timer;const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);loader.hidden=true;main.inert=false;document.body.style.overflow=oldOverflow;try{sessionStorage.setItem('isaac-nonsense-loaded','1')}catch(e){}};loader.querySelectorAll('button').forEach(b=>b.addEventListener('click',finish));loader.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});requestAnimationFrame(()=>{loader.classList.add('is-running');timer=setTimeout(finish,3000)});})();</script>
 <audio id="elegy" src="elegy-mac.mp3" preload="auto" autoplay></audio><script>(()=>{const a=document.getElementById('elegy');let ended=false;a.addEventListener('ended',()=>{ended=true});function start(){if(!ended&&a.paused)a.play().catch(()=>{})}for(const event of ['click','touchend','keydown'])document.addEventListener(event,start,true);a.addEventListener('canplay',start,{once:true});start()})();</script></body>
