@@ -29,7 +29,14 @@
       main { width: calc(55% - 11px); margin-top: 10px; }
       .projects { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     }
-  @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}body{position:relative;box-sizing:border-box}.home-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid!important;place-items:center;width:44px;height:44px;color:#fff;text-decoration:none;font:12px/1 "IBM Plex Mono",monospace;font-weight:400;border:0;background:none;padding:0;z-index:5}.home-arrow:focus-visible{outline:1px solid white}body{min-height:100svh;display:flow-root;padding-bottom:44px}</style>
+  @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}body{position:relative;box-sizing:border-box}.home-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:grid!important;place-items:center;width:44px;height:44px;color:#fff;text-decoration:none;font:12px/1 "IBM Plex Mono",monospace;font-weight:400;border:0;background:none;padding:0;z-index:5}.home-arrow:focus-visible{outline:1px solid white}body{min-height:100svh;display:flow-root;padding-bottom:44px}
+    .watch {width:min(94vw, 800px, 145svh);position:relative;left:50%;transform:translateX(-50%);scroll-margin:12px}
+    .watch iframe,.watch video {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
+    .tools {display:flex;align-items:center;justify-content:space-between}
+    .tools a,.tools button {background:none;border:0;color:white;font:10px "IBM Plex Mono",monospace;text-decoration:none;padding:12px 4px;cursor:pointer}
+    .tools button {font-size:18px;width:44px;height:44px;padding:0}
+    .tools a:hover {text-decoration:underline}
+  </style>
 </head>
 <body>
   <main aria-label="Film work">
@@ -37,7 +44,7 @@
       <a href="THANK%20U%20CASTING%20v3_1.mp4" aria-label="Play iPhone_video_12_2_26lmao.mov">
         <img src="IMG_6954.jpeg" onerror="this.onerror=null;this.src='casting-cover.webp'" width="960" height="540" alt="">
       </a>
-      <video controls playsinline preload="none" hidden aria-label="iPhone_video_12_2_26lmao.mov"></video>
+
     </div>
     <ul class="projects">
       <li><a href="https://youtu.be/lK-WM6hLvLs"><img src="https://ugc.production.linktr.ee/729d2a1a-c30b-44b9-9ff9-0fe885d2a3d7_maxresdefault.jpeg" alt="Late Night with Nobody" width="640" height="400" loading="lazy"></a></li>
@@ -50,17 +57,64 @@
     </ul>
   </main>
   <script>
-    const tile = document.querySelector('.casting a');
-    const player = document.querySelector('.casting video');
-    tile.addEventListener('click', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      player.src = tile.href;
-      tile.hidden = true;
-      player.hidden = false;
-      player.focus();
-      player.play().catch(() => {});
+    let current;
+    function closeFilm(restoreFocus = true) {
+      if (!current) return;
+      const {box, link} = current;
+      box.querySelector('video')?.pause();
+      box.remove();
+      link.hidden = false;
+      current = null;
+      if (restoreFocus) link.focus();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeFilm();
     });
+    const tiles = document.querySelectorAll('.casting a, .projects a');
+    for (const link of tiles) {
+      link.addEventListener('click', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        closeFilm(false);
+        const box = document.createElement('div');
+        box.className = 'watch';
+        const local = link.origin === location.origin;
+        const vimeo = link.hostname === 'www.beyondtheshort.com';
+        const player = document.createElement(local ? 'video' : 'iframe');
+        if (local) {
+          player.controls = true;
+          player.playsInline = true;
+          player.setAttribute('aria-label', link.getAttribute('aria-label'));
+          player.src = link.href;
+        } else {
+          player.title = link.querySelector('img').alt;
+          player.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+          player.allowFullscreen = true;
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          const id = link.hostname === 'youtu.be' ? link.pathname.slice(1) : new URL(link.href).searchParams.get('v');
+          player.src = vimeo
+            ? 'https://player.vimeo.com/video/832941739?autoplay=1&playsinline=1'
+            : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        }
+        const tools = document.createElement('div');
+        tools.className = 'tools';
+        const source = document.createElement('a');
+        source.href = link.href;
+        source.textContent = local ? 'OPEN VIDEO' : vimeo ? 'BEYOND THE SHORT' : 'WATCH ON YOUTUBE';
+        const close = document.createElement('button');
+        close.textContent = '×';
+        close.setAttribute('aria-label', 'Close video');
+        close.onclick = () => closeFilm();
+        tools.append(source, close);
+        box.append(player, tools);
+        link.hidden = true;
+        link.after(box);
+        current = {box, link};
+        if (local) player.play().catch(() => {});
+        player.focus({preventScroll:true});
+        box.scrollIntoView({block:'nearest'});
+      });
+    }
   </script>
 <a class="home-arrow" href="./" aria-label="Back to homepage">←</a></body>
 </html>
