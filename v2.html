@@ -1,1 +1,91 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>ISAAC LEE — V2</title><link rel="icon" href="favicon.png"><style>@font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}*{box-sizing:border-box}html,body{margin:0;background:#000;color:white}main{min-height:100svh;position:relative;overflow:hidden}.art{position:relative;width:min(140%,1344px);left:50%;transform:translateX(-50%);margin:0}.art img{display:block;width:100%;height:auto}.hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}a:focus-visible{outline:1px solid white}.version-switch{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);color:white;text-decoration:none;font:9px/1.3 "IBM Plex Mono",monospace;padding:8px;white-space:nowrap}@media(max-width:620px){.art{width:203%;left:50%;transform:translateX(-50%);margin:0}}.voice-play{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:3;background:none;border:0;color:#fff;font:9px "IBM Plex Mono",monospace;cursor:pointer;padding:8px}.voice-play[hidden]{display:none}.voice-label{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:2;font:8px/1.3 "IBM Plex Mono",monospace;color:white;white-space:nowrap}</style></head><body><main><a class="version-switch" href="./">WEBSITE_V2 [CLICK FOR V1]</a><span class="voice-label">iPhone Voice Memo_RPattz 12-3-26.m4a</span><div class="art"><img src="ISAAC%27S%20WEBSITE%20BG%20V9.png" width="1936" height="2048" alt="Isaac Lee alternate website menu"><a class="hotspot" href="on-screen.html" aria-label="01 ISAAC LEE ON SCREEN" style="--x:28.5%;--y:24.8%;--w:22%;--h:2.2%"></a><a class="hotspot" href="contact.html" aria-label="02 CONTACT" style="--x:30.5%;--y:28%;--w:9%;--h:2.2%"></a><a class="hotspot" href="film-work.html" aria-label="03 FILMS" style="--x:34.2%;--y:31.1%;--w:7.5%;--h:2.1%"></a><a class="hotspot" href="music.html" aria-label="04 MUSIC" style="--x:47.7%;--y:31.1%;--w:7.5%;--h:2.1%"></a><a class="hotspot" href="DF6A509C-BCB0-4480-AB38-D3281450FD70.mov" aria-label="05 SOCIALS" style="--x:52%;--y:32.9%;--w:9%;--h:2.1%"></a><a class="hotspot" href="resume.html" aria-label="06 RESUME" style="--x:37%;--y:42.5%;--w:8.5%;--h:2.2%"></a><a class="hotspot" href="https://www.latenightwithnobody.com/" aria-label="07 NEW FILM INCOMING" style="--x:29%;--y:45.2%;--w:16%;--h:2.2%"></a><a class="hotspot" href="unreleased.html" aria-label="08 LEAKED" style="--x:29%;--y:48.2%;--w:8.5%;--h:2.2%"></a></div></main><audio id="v2voice" src="rpattz%20voice%20memo%20v1.wav" preload="auto" autoplay></audio><button class="voice-play" id="voice-play" type="button" hidden>PLAY AUDIO</button><script>(()=>{const a=document.getElementById('v2voice'),b=document.getElementById('voice-play');let completed=0;function start(){if(completed>=2)return;a.play().then(()=>{b.hidden=true}).catch(()=>{b.hidden=false})}a.addEventListener('ended',()=>{completed++;if(completed<2){a.currentTime=0;start()}else{b.hidden=true}});b.addEventListener('click',start);start()})();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ISAAC LEE — V2</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <style>
+    body { margin: 0; background: #000; }
+    .landing { min-height: 100svh; overflow: clip; }
+    .artwork {
+      position: relative;
+      left: 50%;
+      width: min(88%, 960px);
+      aspect-ratio: 1856 / 1900;
+      transform: translateX(-50%);
+    }
+    .canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1856 / 2599; }
+    img { display: block; width: 100%; height: auto; }
+    .hotspot {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      width: calc(var(--w) * 1%);
+      height: calc(var(--h) * 1%);
+    }
+    .hotspot:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+    .title { --x: 25.4; --y: 14.2; --w: 27.5; --h: 4.4; }
+    .socials { --x: 67.8; --y: 36.7; --w: 19; --h: 2.6; }
+    .resume { --x: 66.6; --y: 39.6; --w: 12; --h: 1.8; }
+    .pics { --x: 70; --y: 41.6; --w: 9; --h: 1.8; }
+    .reel { --x: 23; --y: 43.7; --w: 21; --h: 2.1; }
+    .secret { --x: 25.7; --y: 21.8; --w: 3.5; --h: 12.2; }
+    .music { --x: 23.9; --y: 46.5; --w: 16; --h: 1.9; }
+    .contact { --x: 22.6; --y: 49.2; --w: 18.5; --h: 3.2; }
+    .career { --x: 25.8; --y: 53.3; --w: 18; --h: 1.9; }
+    @media (max-width: 620px) {
+      .artwork { width: 128%; }
+    }
+      .easter { --x: 80.5; --y: 17.2; --w: 1.8; --h: 16; }
+      @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}
+    .music::before{content:"→";position:absolute;right:100%;top:50%;transform:translate(-5px,-50%);color:white;font:12px/1 "IBM Plex Mono",monospace;pointer-events:none}
+  
+    /* Retro Windows-style entrance loader. */
+    .nonsense-loader[hidden]{display:none!important}
+    .nonsense-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#000;padding:18px;box-sizing:border-box;font-family:"IBM Plex Mono",monospace}
+    .nonsense-window{transform:scale(.5);transform-origin:center;width:min(100%,650px,78vw);box-sizing:border-box;border:5px solid #0860df;border-top:0;border-radius:9px 9px 0 0;background:#ece9d8;box-shadow:inset 0 -2px #fff}
+    .nonsense-titlebar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(#3898ff 0%,#0860ed 30%,#0054e3 100%);color:#fff;padding:5px 6px 5px 12px;border-radius:5px 5px 0 0;margin:0 -2px;font-size:clamp(10px,2.1vw,17px);font-weight:700;line-height:1.3}
+    .nonsense-close{background:linear-gradient(135deg,#fa9983,#e32714 45%,#c50b00);border:1px solid #fff;box-shadow:0 0 0 1px #8a9eb9,inset 1px 1px 1px #ffb6a8;border-radius:4px;color:#fff;font:700 22px/1 Arial,sans-serif;width:29px;height:29px;cursor:pointer;padding:0}
+    .nonsense-body{padding:clamp(22px,5.5vw,60px) clamp(12px,5vw,46px) clamp(24px,4.4vw,44px)}
+    .nonsense-copy{margin:0 0 clamp(18px,4vw,36px);text-align:center;font-size:clamp(12px,2.7vw,25px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.035em}
+    .nonsense-row{display:flex;align-items:center;gap:clamp(8px,2.3vw,20px)}
+    .nonsense-track{height:clamp(20px,3.7vw,34px);flex:1;min-width:0;border:1.5px solid #163e74;background:#fff;box-sizing:border-box;padding:4px;overflow:hidden}
+    .nonsense-fill{height:100%;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(2px,.4vw,4px);clip-path:inset(0 100% 0 0)}
+    .nonsense-fill i{display:block;background:#36cc32;border-radius:2px}
+    .nonsense-loader.is-running .nonsense-fill{animation:nonsense-fill 3s steps(18,end) forwards}
+    @keyframes nonsense-fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+    .nonsense-cancel{font:clamp(10px,2vw,17px)/1.2 "IBM Plex Mono",monospace;background:linear-gradient(#fff,#f3f2eb);border:2px solid #8da6c6;border-radius:3px;box-shadow:0 0 0 1px #647b99,inset 0 0 0 1px #d8e6f5;padding:4px clamp(8px,2.4vw,22px);color:#000;cursor:pointer;white-space:nowrap}
+    @media(max-width:620px){.nonsense-window{width:min(100%,94vw);border-width:3px}.nonsense-close{width:23px;height:23px;font-size:18px}.nonsense-body{padding:28px 12px 24px}}
+    @media(prefers-reduced-motion:reduce){.nonsense-loader.is-running .nonsense-fill{animation:none;clip-path:inset(0)}}
+
+      .new-film { --x: 67.6; --y: 34.3; --w: 17.6; --h: 1.8; }
+  
+    .canvas > img { filter: saturate(1.05); }
+  .version-switch,.music-toggle{position:absolute;z-index:3;color:#fff;background:none;border:0;padding:8px;font:9px/1.3 "IBM Plex Mono",monospace;text-decoration:none;cursor:pointer;white-space:nowrap}.version-switch{top:8px;left:50%;transform:translateX(-50%)}.music-toggle{top:70%;left:50%;transform:translateX(-50%)}.version-switch:focus-visible,.music-toggle:focus-visible{outline:1px solid white}</style>
+</head>
+<body>
+  <main class="landing" aria-label="Isaac Lee homepage"><a class="version-switch" href="./">WEBSITE_V2 [CLICK FOR V1]</a>
+    <div class="artwork">
+      <div class="canvas">
+        <img src="ISAAC%20LEE%20WEBSITE%20BG%20V5.png" width="1856" height="2599" alt="Isaac Lee homepage artwork with a close-up portrait">
+        <button class="music-toggle" id="music-toggle" type="button">NO MUSIC? OK . TAP HERE</button>
+        <a class="hotspot easter" href="oh-damn.html" aria-label="Hidden page"></a>
+        <a class="hotspot title" href="on-screen.html" aria-label="ISAAC LEE — On-screen reel"></a>
+        <a class="hotspot secret" href="unreleased.html" aria-label="SECRET MATERIALS.DL — Unreleased music"></a>
+        <a class="hotspot new-film" href="https://www.latenightwithnobody.com/" aria-label="NEW FILM INCOMING.csv — Late Night with Nobody"></a>
+        <a class="hotspot socials" href="DF6A509C-BCB0-4480-AB38-D3281450FD70.mov" aria-label="_SOCIALS.gov — Video"></a>
+        <a class="hotspot resume" href="resume.html" aria-label="rawr_Resume.net — Résumé information"></a>
+        <a class="hotspot pics" href="pics.html" aria-label="pPiCS.jpg — Photo collage"></a>
+        <a class="hotspot reel" href="on-screen.html" aria-label="ISAAC_LEE_ON-SCREEN.mov — On-screen reel"></a>
+        <a class="hotspot music" href="music.html" aria-label="_MUSICbyISAACLEE.org — Music"></a>
+        <a class="hotspot contact" href="contact.html" aria-label="CONTACT isaacs mgmt/agent here — Representation contact"></a>
+        <a class="hotspot career" href="film-work.html" aria-label="CAREER_ITEMS.edu — Film work"></a>
+      </div>
+    </div>
+  </main>
+<div class="nonsense-loader" id="nonsense-loader" role="dialog" aria-modal="true" aria-label="Loading nonsense" hidden><div class="nonsense-window"><div class="nonsense-titlebar"><span>ISAAC_LEE.gov</span><button class="nonsense-close" type="button" aria-label="Skip loading">×</button></div><div class="nonsense-body"><p class="nonsense-copy">LOADING NONSENSE...</p><div class="nonsense-row"><div class="nonsense-track" role="progressbar" aria-label="Loading site"><div class="nonsense-fill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="nonsense-cancel" type="button">Cancel</button></div></div></div></div>
+<script>(()=>{const loader=document.getElementById('nonsense-loader'),main=document.querySelector('.landing');let seen=false;try{seen=sessionStorage.getItem('isaac-nonsense-loaded')==='1'}catch(e){}if(seen)return;loader.hidden=false;main.inert=true;const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';let finished=false,timer;const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);loader.hidden=true;main.inert=false;document.body.style.overflow=oldOverflow;try{sessionStorage.setItem('isaac-nonsense-loaded','1')}catch(e){}};loader.querySelectorAll('button').forEach(b=>b.addEventListener('click',finish));loader.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});requestAnimationFrame(()=>{loader.classList.add('is-running');timer=setTimeout(finish,3000)});})();</script>
+<audio id="elegy" src="elegy-mac.mp3" preload="auto" loop></audio><script>(()=>{const a=document.getElementById('elegy'),b=document.getElementById('music-toggle');let muted=false;try{muted=sessionStorage.getItem('elegy-muted')==='1'}catch(e){}let blocked=false;function label(){b.textContent=muted?'MUSIC? OK . TAP HERE':blocked?'MUSIC? OK . TAP HERE':'NO MUSIC? OK . TAP HERE';b.setAttribute('aria-pressed',String(muted))}function start(){if(muted)return;a.play().then(()=>{blocked=false;label()}).catch(()=>{blocked=true;label()})}a.muted=muted;label();start();b.addEventListener('click',()=>{if(blocked&&!muted){start();return}muted=!muted;a.muted=muted;try{sessionStorage.setItem('elegy-muted',muted?'1':'0')}catch(e){}if(!muted)start();label()});document.addEventListener('pointerdown',e=>{if(blocked&&!muted&&(!e.target.closest('a,button')||e.target.closest('#nonsense-loader')))start()})})();</script></body>
+</html>
