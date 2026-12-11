@@ -33,18 +33,42 @@
     }
     a { top: 50%; text-underline-offset: 3px; }
     figcaption { top: calc(50% + min(22vw, 33%)); }
-  </style>
+  .home-arrow {
+  position: fixed;
+  z-index: 5;
+  top: auto;
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: white;
+  font: 16px/1 "IBM Plex Mono", monospace;
+  text-decoration: none;
+}
+</style>
 </head>
 <body>
   <main>
     <figure id="photo" tabindex="-1">
       <img src="BCA526A9-5F9C-4F93-A34F-24C061B9E949_Original.jpg" alt="Isaac seated by a window overlooking the water at sunset">
       <figcaption>THIS IS <s>NOT</s> CREATED OR ENHANCED USING AI.</figcaption>
+      <a class="home-arrow" href="#" aria-label="Back to V3">←</a>
     </figure>
     <figure>
       <img src="IMG_6741_Original.jpeg" alt="Childhood photograph">
       <a href="#photo">this is whats really going on here</a>
+      <a class="home-arrow" href="./" aria-label="Back to homepage">←</a>
     </figure>
   </main>
+<script>
+  if (document.referrer === new URL('v2.html', location.href).href) {
+    document.querySelector('figure:last-child .home-arrow').href = 'v2.html';
+  }
+</script>
 </body>
 </html>
