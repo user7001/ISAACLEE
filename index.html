@@ -13,7 +13,7 @@
       position: relative;
       left: 50%;
       width: min(110%, 1200px);
-      aspect-ratio: 1856 / 1570;
+      aspect-ratio: 1856 / 1900;
       transform: translateX(-50%);
     }
     .canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1856 / 2599; }
@@ -26,19 +26,19 @@
       height: calc(var(--h) * 1%);
     }
     .hotspot:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
-    .title { --x: 22.7; --y: 12.3; --w: 27.3; --h: 4.2; }
-    .socials { --x: 65.6; --y: 39.1; --w: 12.8; --h: 1.7; }
-    .resume { --x: 63.4; --y: 41.2; --w: 11.7; --h: 1.5; }
-    .pics { --x: 71.3; --y: 43.0; --w: 6.7; --h: 1.8; }
-    .reel { --x: 33.4; --y: 45.6; --w: 17.7; --h: 2.0; }
-    .secret { --x: 26.8; --y: 16.9; --w: 2.5; --h: 4.7; }
-    .music { --x: 35.9; --y: 48.3; --w: 19.1; --h: 2.0; }
-    .contact { --x: 38.3; --y: 51.2; --w: 18.0; --h: 3.1; }
-    .career { --x: 49.4; --y: 55.2; --w: 17.3; --h: 1.8; }
+    .title { --x: 25.4; --y: 14.2; --w: 27.5; --h: 4.4; }
+    .socials { --x: 67.8; --y: 36.7; --w: 19; --h: 2.6; }
+    .resume { --x: 66.6; --y: 39.6; --w: 12; --h: 1.8; }
+    .pics { --x: 70; --y: 41.6; --w: 9; --h: 1.8; }
+    .reel { --x: 23; --y: 43.7; --w: 21; --h: 2.1; }
+    .secret { --x: 25.7; --y: 21.8; --w: 3.5; --h: 12.2; }
+    .music { --x: 23.9; --y: 46.5; --w: 16; --h: 1.9; }
+    .contact { --x: 22.6; --y: 49.2; --w: 18.5; --h: 3.2; }
+    .career { --x: 25.8; --y: 53.3; --w: 18; --h: 1.9; }
     @media (max-width: 620px) {
       .artwork { width: 160%; }
     }
-      .easter { --x: 73.1; --y: 14.2; --w: 1.8; --h: 16; }
+      .easter { --x: 80.5; --y: 17.2; --w: 1.8; --h: 16; }
       @font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf") format("truetype");font-display:swap}
     .music::before{content:"→";position:absolute;right:100%;top:50%;transform:translate(-5px,-50%);color:white;font:12px/1 "IBM Plex Mono",monospace;pointer-events:none}
   
@@ -60,16 +60,18 @@
     @media(max-width:620px){.nonsense-window{width:min(100%,94vw);border-width:3px}.nonsense-close{width:23px;height:23px;font-size:18px}.nonsense-body{padding:28px 12px 24px}}
     @media(prefers-reduced-motion:reduce){.nonsense-loader.is-running .nonsense-fill{animation:none;clip-path:inset(0)}}
 
+      .new-film { --x: 67.6; --y: 34.3; --w: 17.6; --h: 1.8; }
   </style>
 </head>
 <body>
   <main class="landing" aria-label="Isaac Lee homepage">
     <div class="artwork">
       <div class="canvas">
-        <img src="ISAAC%27S%20WEBSITE%20BGV3.png" width="1856" height="2599" alt="Isaac Lee homepage artwork with a close-up portrait">
+        <img src="ISAAC%20LEE%20WEBSITE%20BG%20V5.png" width="1856" height="2599" alt="Isaac Lee homepage artwork with a close-up portrait">
         <a class="hotspot easter" href="oh-damn.html" aria-label="Hidden page"></a>
         <a class="hotspot title" href="on-screen.html" aria-label="ISAAC LEE — On-screen reel"></a>
         <a class="hotspot secret" href="unreleased.html" aria-label="SECRET MATERIALS.DL — Unreleased music"></a>
+        <a class="hotspot new-film" href="https://www.latenightwithnobody.com/" aria-label="NEW FILM INCOMING.csv — Late Night with Nobody"></a>
         <a class="hotspot socials" href="DF6A509C-BCB0-4480-AB38-D3281450FD70.mov" aria-label="_SOCIALS.gov — Video"></a>
         <a class="hotspot resume" href="resume.html" aria-label="rawr_Resume.net — Résumé information"></a>
         <a class="hotspot pics" href="pics.html" aria-label="pPiCS.jpg — Photo collage"></a>
