@@ -64,5 +64,5 @@
   </dialog>
   <audio id="pure-background" src="PURE%20IMAGINATION%20V1-music.mp3" preload="auto" autoplay></audio>
 <script src="media-dialog.js"></script><script>(()=>{const a=document.getElementById('pure-background'),b=document.getElementById('pure-toggle');let enabled=true;function sync(){b.textContent=(a.paused?'PLAY ':'PAUSE ')+'PUREiMAGINATION.mp3'}function start(){if(enabled&&a.paused&&!a.ended)a.play().catch(sync)}b.onclick=()=>{if(a.paused){enabled=true;if(a.ended)a.currentTime=0;start()}else{enabled=false;a.autoplay=false;a.pause()}sync()};for(const e of ['playing','pause','ended','error'])a.addEventListener(e,sync);document.addEventListener('click',e=>{if(e.target.closest('[data-media]')){enabled=false;a.autoplay=false;a.pause()}else if(!e.target.closest('button,a,dialog'))start()},true);document.addEventListener('touchend',e=>{if(!e.target.closest('button,a,dialog'))start()},true);start()})();</script>
-<a class="home-arrow" href="./" aria-label="Back to homepage">←</a></body>
+<a class="home-arrow" href="./" aria-label="Back to homepage">←</a><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a87b916ef26e41c5b732bd3e8d0a18c3"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
