@@ -38,7 +38,32 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
  main :is(a,button):hover::before{opacity:1;transform:translateX(-50%)}
 }
 @media(prefers-reduced-motion:reduce){main :is(a,button)::before{transition:none}}
-</style></head><body><main><nav class="version-switch" aria-label="Website versions">WEBSITE_V1 <a href="v2.html">[CLICK FOR V2]</a></nav><div class="voice-label"><div class="memo-controls" role="group" aria-label="Voice memo"><button id="memo-toggle" type="button" aria-controls="v2voice">iPhone Voice Memo_RPattz 12-3-26.m4a</button></div><span role="status" id="memo-status"></span></div><div class="art"><img src="v1-profile-bb21168e.webp" width="2444" height="3821" alt="Isaac Lee V1 menu"><a class="hotspot" href="on-screen.html" aria-label="01 ISAAC LEE ON SCREEN" style="--x:21.3904%;--y:18.7103%;--w:39.3430%;--h:3.8105%"></a><a class="hotspot" href="contact.html" aria-label="02 CONTACT" style="--x:24.8281%;--y:22.6185%;--w:18.4110%;--h:3.6639%"></a><a class="hotspot" href="film-work.html" aria-label="03 FILMS" style="--x:31.1688%;--y:26.3801%;--w:15.5844%;--h:3.8105%"></a><a class="hotspot" href="music.html" aria-label="04 MUSIC" style="--x:55.3858%;--y:26.1847%;--w:15.2024%;--h:3.0288%"></a><a class="hotspot" href="https://instagram.com/__isaaclee" aria-label="05 SOCIALS" style="--x:63.2544%;--y:29.2623%;--w:17.6471%;--h:3.1754%"></a><a class="hotspot" href="resume.html" aria-label="06 RESUME" style="--x:35.5997%;--y:40.1075%;--w:18.1818%;--h:3.4685%"></a><a class="hotspot" href="https://www.latenightwithnobody.com/" aria-label="07 NEW FILM INCOMING" style="--x:18.1818%;--y:43.6248%;--w:35.1413%;--h:3.4685%"></a><a class="hotspot" href="unreleased.html" aria-label="08 LEAKED" style="--x:21.8487%;--y:47.1422%;--w:17.7235%;--h:3.8105%"></a></div><a class="home-arrow" href="v2.html" aria-label="Back to V2">←</a></main><audio id="v2voice" src="rpattz%20voice%20memo%20v1.wav" preload="auto" autoplay></audio><script>
+
+#bridge{position:fixed;inset:0;z-index:100;overflow:hidden;background:black;cursor:progress}
+#bridge:not([hidden]){display:grid;place-items:center}
+#bridge video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-aspect-ratio:512/724){#bridge video{object-fit:cover}}
+#bridge svg{position:relative;width:34px;height:34px;filter:drop-shadow(0 1px 2px #0004);animation:bridge-spin .9s linear infinite}
+@keyframes bridge-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#bridge svg{animation:none}}
+</style></head><body><main><nav class="version-switch" aria-label="Website versions">WEBSITE_V1 <a href="v2.html">[CLICK FOR V2]</a></nav><div class="voice-label"><div class="memo-controls" role="group" aria-label="Voice memo"><button id="memo-toggle" type="button" aria-controls="v2voice">iPhone Voice Memo_RPattz 12-3-26.m4a</button></div><span role="status" id="memo-status"></span></div><div class="art"><img src="v1-profile-bb21168e.webp" width="2444" height="3821" alt="Isaac Lee V1 menu"><a class="hotspot" href="on-screen.html" aria-label="01 ISAAC LEE ON SCREEN" style="--x:21.3904%;--y:18.7103%;--w:39.3430%;--h:3.8105%"></a><a class="hotspot" href="contact.html" aria-label="02 CONTACT" style="--x:24.8281%;--y:22.6185%;--w:18.4110%;--h:3.6639%"></a><a class="hotspot" href="film-work.html" aria-label="03 FILMS" style="--x:31.1688%;--y:26.3801%;--w:15.5844%;--h:3.8105%"></a><a class="hotspot" href="music.html" aria-label="04 MUSIC" style="--x:55.3858%;--y:26.1847%;--w:15.2024%;--h:3.0288%"></a><a class="hotspot" href="https://instagram.com/__isaaclee" aria-label="05 SOCIALS" style="--x:63.2544%;--y:29.2623%;--w:17.6471%;--h:3.1754%"></a><a class="hotspot" href="resume.html" aria-label="06 RESUME" style="--x:35.5997%;--y:40.1075%;--w:18.1818%;--h:3.4685%"></a><a class="hotspot" href="https://www.latenightwithnobody.com/" aria-label="07 NEW FILM INCOMING" style="--x:18.1818%;--y:43.6248%;--w:35.1413%;--h:3.4685%"></a><a class="hotspot" href="unreleased.html" aria-label="08 LEAKED" style="--x:21.8487%;--y:47.1422%;--w:17.7235%;--h:3.8105%"></a></div><a class="home-arrow" href="v2.html" aria-label="Back to V2">←</a></main>
+<div id="bridge" hidden role="status" aria-label="Loading">
+ <video muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" poster="bridge-6f6b8a28.jpg" src="bridge-ac3f7bcd.mp4"></video>
+ <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+ <path transform="rotate(0 20 20)" opacity="0.27" d="M20 3v5"/>
+ <path transform="rotate(30 20 20)" opacity="0.34" d="M20 3v5"/>
+ <path transform="rotate(60 20 20)" opacity="0.40" d="M20 3v5"/>
+ <path transform="rotate(90 20 20)" opacity="0.47" d="M20 3v5"/>
+ <path transform="rotate(120 20 20)" opacity="0.54" d="M20 3v5"/>
+ <path transform="rotate(150 20 20)" opacity="0.60" d="M20 3v5"/>
+ <path transform="rotate(180 20 20)" opacity="0.67" d="M20 3v5"/>
+ <path transform="rotate(210 20 20)" opacity="0.73" d="M20 3v5"/>
+ <path transform="rotate(240 20 20)" opacity="0.80" d="M20 3v5"/>
+ <path transform="rotate(270 20 20)" opacity="0.87" d="M20 3v5"/>
+ <path transform="rotate(300 20 20)" opacity="0.93" d="M20 3v5"/>
+ <path transform="rotate(330 20 20)" opacity="1.00" d="M20 3v5"/>
+ </svg>
+</div><audio id="v2voice" src="rpattz%20voice%20memo%20v1.wav" preload="auto" autoplay></audio><script>
 (()=>{
  const audio=document.getElementById('v2voice');
  const status=document.getElementById('memo-status');
@@ -84,16 +109,43 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
 </script><script>
 (()=>{
  const menu=document.querySelector('main');
+ const bridge=document.getElementById('bridge');
+ const clip=bridge.querySelector('video');
+ let next=0, cleanup=0;
+ function reset(){
+   clearTimeout(next);
+   clearTimeout(cleanup);
+   next=cleanup=0;
+   clip.pause();
+   bridge.hidden=true;
+   menu.inert=false;
+   menu.querySelectorAll('.wig-flash').forEach(el=>el.classList.remove('wig-flash'));
+ }
  menu.addEventListener('click',event=>{
    const item=event.target.closest('a,button');
    if(!item||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    item.classList.add('wig-flash');
    setTimeout(()=>item.classList.remove('wig-flash'),250);
-   if(item.matches('a[href]')&&!item.target&&!item.hasAttribute('download')){
-     event.preventDefault();
-     setTimeout(()=>location.assign(item.href),160);
+   if(!item.matches('a[href]')||item.target||item.hasAttribute('download'))return;
+   event.preventDefault();
+   if(next)return;
+   const url=item.href;
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   bridge.hidden=false;
+   menu.inert=true;
+   // Don't let buffering or playback policy hold up navigation.
+   next=setTimeout(()=>{
+     cleanup=setTimeout(reset,4000);
+     location.assign(url);
+   },reduced?250:1650);
+   if(!reduced){
+     clip.muted=true;
+     clip.currentTime=0;
+     clip.play().catch(()=>{});
    }
  });
- window.addEventListener('pageshow',()=>menu.querySelectorAll('.wig-flash').forEach(el=>el.classList.remove('wig-flash')));
+ window.addEventListener('keydown',e=>{if(next&&e.key==='Escape')reset()});
+ window.addEventListener('pagehide',reset);
+ window.addEventListener('pageshow',reset);
 })();
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a87b916ef26e41c5b732bd3e8d0a18c3"}'></script><!-- End Cloudflare Web Analytics --></body></html>
