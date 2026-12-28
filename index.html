@@ -41,9 +41,7 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
 
 #bridge{position:fixed;inset:0;z-index:100;overflow:hidden;background:black;cursor:progress}
 #bridge:not([hidden]){display:grid;place-items:center}
-#bridge video{filter:saturate(92.5%);position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-@media(max-aspect-ratio:512/724){#bridge video{object-fit:cover}}
-#bridge svg{position:relative;width:34px;height:34px;filter:drop-shadow(0 1px 2px #0004);animation:bridge-spin .9s linear infinite}
+#bridge svg{width:20px;height:20px;animation:bridge-spin .9s linear infinite}
 @keyframes bridge-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#bridge svg{animation:none}}
 
@@ -92,8 +90,7 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
 })();
 </script><main><nav class="version-switch" aria-label="Website versions">WEBSITE_V1 <a href="v2.html">[CLICK FOR V2]</a></nav><div class="voice-label"><div class="memo-controls" role="group" aria-label="Voice memo"><button id="memo-toggle" type="button" aria-controls="v2voice">iPhone Voice Memo_RPattz 12-3-26.m4a</button></div><span role="status" id="memo-status"></span></div><div class="art"><img src="v1-portrait-c8f74e75.webp" width="1099" height="1536" alt="Isaac Lee V1 menu"><a class="hotspot" href="on-screen.html" aria-label="01 ISAAC LEE ON SCREEN" style="--x:54.6861%;--y:13.1510%;--w:26.8426%;--h:2.7344%"></a><a class="hotspot" href="contact.html" aria-label="02 CONTACT" style="--x:56.8699%;--y:15.9505%;--w:13.0118%;--h:2.6693%"></a><a class="hotspot" href="film-work.html" aria-label="03 FILMS" style="--x:61.1465%;--y:18.6849%;--w:11.1010%;--h:2.7995%"></a><a class="hotspot" href="music.html" aria-label="04 MUSIC" style="--x:77.0701%;--y:18.4245%;--w:10.0091%;--h:2.4089%"></a><a class="hotspot" href="https://instagram.com/__isaaclee" aria-label="05 SOCIALS" style="--x:82.4386%;--y:20.8984%;--w:12.9208%;--h:2.5391%"></a><a class="hotspot" href="resume.html" aria-label="06 RESUME" style="--x:64.6952%;--y:28.9063%;--w:11.5560%;--h:2.4740%"></a><a class="hotspot" href="https://www.latenightwithnobody.com/" aria-label="07 NEW FILM INCOMING" style="--x:53.3212%;--y:31.4453%;--w:22.5660%;--h:2.6042%"></a><a class="hotspot" href="unreleased.html" aria-label="08 LEAKED" style="--x:55.3230%;--y:34.1146%;--w:12.0109%;--h:2.7995%"></a></div><a class="home-arrow" href="v2.html" aria-label="Back to V2">←</a></main>
 <div id="bridge" hidden role="status" aria-label="Loading">
- <video muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" poster="bridge-6f6b8a28.jpg" src="bridge-ac3f7bcd.mp4"></video>
- <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+ <svg viewBox="0 0 40 40" fill="none" stroke="#999" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
  <path transform="rotate(0 20 20)" opacity="0.27" d="M20 3v5"/>
  <path transform="rotate(30 20 20)" opacity="0.34" d="M20 3v5"/>
  <path transform="rotate(60 20 20)" opacity="0.40" d="M20 3v5"/>
@@ -154,13 +151,11 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
 (()=>{
  const menu=document.querySelector('main');
  const bridge=document.getElementById('bridge');
- const clip=bridge.querySelector('video');
  let next=0, cleanup=0;
  function reset(){
    clearTimeout(next);
    clearTimeout(cleanup);
    next=cleanup=0;
-   clip.pause();
    bridge.hidden=true;
    menu.inert=false;
    menu.querySelectorAll('.wig-flash').forEach(el=>el.classList.remove('wig-flash'));
@@ -177,16 +172,10 @@ main :is(a,button):is(:focus-visible,:active,.wig-flash)::before{
    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    bridge.hidden=false;
    menu.inert=true;
-   // Don't let buffering or playback policy hold up navigation.
    next=setTimeout(()=>{
      cleanup=setTimeout(reset,4000);
      location.assign(url);
    },reduced?250:1650);
-   if(!reduced){
-     clip.muted=true;
-     clip.currentTime=0;
-     clip.play().catch(()=>{});
-   }
  });
  window.addEventListener('keydown',e=>{if(next&&e.key==='Escape')reset()});
  window.addEventListener('pagehide',reset);
